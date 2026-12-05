@@ -1,0 +1,49 @@
+name: Mirror MSGhost releases
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror latest stable release
+        env:
+          GH_TOKEN: ${{ secrets.MSGHOST_MIRROR_TOKEN }}
+          SRC: KabilDja/MSGhost
+          DEST: Xposed-Modules-Repo/io.github.kabildja.msghost
+        run: |
+          set -euo pipefail
+
+          src=$(gh api "repos/$SRC/releases/latest")
+          tag=$(jq -r '.tag_name' <<<"$src")
+          version="${tag#v}"
+          name="MSGhost v${version}"
+          code=$(awk -F. '{printf "%d", $1*100 + $2*10 + $3}' <<<"$version")
+          mirror_tag="${code}-${version}"
+          echo "Latest stable source release: ${tag} (mirror tag ${mirror_tag})"
+
+          if gh api "repos/$DEST/releases" --paginate \
+              | jq -e --arg suffix "-${version}" --arg name "$name" \
+                  'any(.[]; (.tag_name | endswith($suffix)) or .name == $name)' >/dev/null; then
+            echo "Already mirrored, nothing to do."
+            exit 0
+          fi
+
+          apk_url=$(jq -r '.assets[] | select(.name == "MSGhost.apk") | .browser_download_url' <<<"$src")
+          if [ -z "$apk_url" ]; then
+            echo "No MSGhost.apk asset on ${tag}, skipping."
+            exit 1
+          fi
+
+          curl -sSL -o MSGhost.apk "$apk_url"
+          gh release create "$mirror_tag" \
+            --repo "$DEST" \
+            --title "$name" \
+            --notes "$(jq -r '.body' <<<"$src")" \
+            MSGhost.apk
+          echo "Mirrored ${tag} as ${mirror_tag}."
