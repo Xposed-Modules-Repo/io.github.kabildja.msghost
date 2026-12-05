@@ -10,8 +10,6 @@
   <img src="https://img.shields.io/badge/Language-Kotlin-purple" alt="Language: Kotlin">
 </p>
 
-<p align="center">Source code: <a href="https://github.com/KabilDja/MSGhost">KabilDja/MSGhost</a></p>
-
 **MSGhost** is a privacy module for the official Messenger app (`com.facebook.orca`).
 It runs inside the live app through LSPosed: no repack, no re-signed Messenger, and you
 never uninstall Messenger or lose your chats. It adds privacy features (hide the seen and
