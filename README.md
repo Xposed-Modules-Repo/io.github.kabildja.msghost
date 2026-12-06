@@ -65,7 +65,7 @@ dark settings UI built into Messenger.
 Meta reshuffles its internal command ids between versions. MSGhost handles this itself:
 
 *   The watcher follows Messenger's internal signals and learns the new seen, typing and reply ids on its own. Settings shows whether each one is **Learned** or **Manual**.
-*   You can enter an id or a `/channel` by hand under **Command ids**. A manual value always wins.
+*   You can enter an id by hand under **Command ids**. A manual value always wins.
 *   The **Debug Console** shows the live signal stream for troubleshooting.
 
 ---
@@ -75,7 +75,7 @@ Meta reshuffles its internal command ids between versions. MSGhost handles this 
 MSGhost hooks Messenger's native messaging bridge, `com.facebook.sdk.mca.MailboxSDKJNI`,
 which routes operations through `dispatch…` methods like `dispatchVOOOOO(int commandId, …)`.
 
-*   **No Seen / No Typing / Clear-on-reply** match a specific `(method, commandId)` or `/channel` and drop or hold the call.
+*   **No Seen / No Typing / Clear-on-reply** match a specific `(method, commandId)` and drop or hold the call.
 *   **No Story Seen** uses [DexKit](https://github.com/LuckyPray/DexKit) at startup to find Messenger's obfuscated "mark story read" handlers, so it survives updates without edits.
 *   The UI is built in pure Kotlin and attached by hooking `View.setContentDescription`.
 
