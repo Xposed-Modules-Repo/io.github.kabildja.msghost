@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KabilDja/MSGhost/main/screenshots/icon.png" alt="MSGhost icon" width="128">
+  <img src="screenshots/icon.png" alt="MSGhost icon" width="128">
 </p>
 
 <h1 align="center">MSGhost</h1>
@@ -17,9 +17,9 @@ typing indicators, watch stories anonymously, recover unsent messages) with a na
 dark settings UI built into Messenger.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KabilDja/MSGhost/main/screenshots/msghost-settings-1.png" alt="MSGhost settings, part 1" width="30%">
-  <img src="https://raw.githubusercontent.com/KabilDja/MSGhost/main/screenshots/msghost-settings-2.png" alt="MSGhost settings, part 2" width="30%">
-  <img src="https://raw.githubusercontent.com/KabilDja/MSGhost/main/screenshots/msghost-settings-3.png" alt="MSGhost settings, part 3" width="30%">
+  <img src="screenshots/msghost-settings-1.png" alt="MSGhost settings, part 1" width="30%">
+  <img src="screenshots/msghost-settings-2.png" alt="MSGhost settings, part 2" width="30%">
+  <img src="screenshots/msghost-settings-3.png" alt="MSGhost settings, part 3" width="30%">
 </p>
 
 ---
@@ -52,7 +52,7 @@ dark settings UI built into Messenger.
 
 ## 📥 Installation
 
-1.  Download the latest **`MSGhost.apk`** from [Releases](https://github.com/KabilDja/MSGhost/releases).
+1.  Download the latest **`MSGhost.apk`** from [Releases](../../releases).
 2.  Install it like any APK. Messenger stays installed and untouched.
 3.  Open **LSPosed → Modules**, enable **MSGhost**, and scope it to **Messenger** — it is the only app listed.
 4.  Force-stop Messenger, or reboot.
@@ -94,4 +94,3 @@ which routes operations through `dispatch…` methods like `dispatchVOOOOO(int c
 For educational and research purposes only. Not affiliated with, endorsed by, or connected
 to Meta Platforms, Inc. Using modifications with Messenger may violate Meta's terms of
 service. Use at your own risk.
-
